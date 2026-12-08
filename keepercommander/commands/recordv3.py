@@ -318,6 +318,8 @@ class RecordAddCommand(Command, recordv2.RecordUtils):
             folder_uid = folder.uid or ''
             if folder_uid in params.subfolder_record_cache:
                 for uid in params.subfolder_record_cache[folder_uid]:
+                    if uid not in params.record_cache:
+                        continue
                     r = api.get_record(params, uid)
                     if r.title == title:
                         raise CommandError('add', 'Record with title "{0}" already exists. Use --force to create a new record with same title.'.format(title))
